@@ -37,8 +37,6 @@ git -C ~/.claude/skills/drafting-commit-messages pull
 
 3. 초안을 확인하고 직접 커밋합니다.
 
-이 스킬은 Claude가 스스로 호출하지 않습니다. `/drafting-commit-messages`를 입력할 때만 동작합니다.
-
 초안은 다음과 같은 형식입니다.
 
 ```
@@ -55,6 +53,24 @@ fix(SHOP-482): 주문 취소 시 재고 복원
 [미검증·기타]
 - 같은 주문을 동시에 두 번 취소하는 경합 상황은 재현하지 못함
 ```
+
+## 기존 커밋 메시지 개선하기
+
+1. `/drafting-commit-messages` 뒤에 커밋 해시를 입력합니다. 해시 여러 개를 입력하면 커밋마다 초안을 하나씩 받습니다.
+
+	```
+	/drafting-commit-messages 1063524 a1b2c3d
+	```
+
+	커밋 대신 기존 커밋 메시지를 붙여 넣어도 됩니다.
+
+2. 개선된 초안을 확인하고 필요한 곳에 직접 적용합니다.
+
+이 스킬은 `git rebase`, `git commit --amend`, `git push --force`를 실행하지 않고, 적용 방법도 안내하지 않습니다.
+
+## 알아 두기
+
+이 스킬은 Claude가 스스로 호출하지 않습니다. `/drafting-commit-messages`를 입력할 때만 동작합니다.
 
 선택 사항: [pstack](https://github.com/cursor/plugins/tree/main/pstack) 플러그인의 `technical-writing` 스킬이 설치되어 있으면, 초안을 쓸 때 그 스킬의 문장 규칙을 적용합니다. pstack이 없어도 이 스킬은 동작합니다.
 
