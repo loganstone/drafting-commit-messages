@@ -7,9 +7,11 @@ disable-model-invocation: true
 
 # 커밋 메시지 초안 작성
 
+**적용 범위**: 이 문서의 규칙은 `/drafting-commit-messages`가 호출된 턴에서 초안을 만들 때만 적용한다. 사용자가 이 초안을 사용하라고 명시하지 않는 한, 초안을 보여준 뒤의 커밋, 브랜치, MR 작업은 팀의 git 작업 규칙을 따른다.
+
 초안을 대화창에 코드 블록으로 **보여주기만** 한다. `git commit`을 실행하거나 파일로 저장하지 않는다.
 
-이 스킬의 초안을 적용하려고 `git rebase`, `git commit --amend`, `git push --force`를 실행하지 않는다. 사용자가 적용을 요청해도 실행하지 않는다. 초안을 어떻게 적용하는지도 안내하지 않는다. rebase나 amend가 필요하다는 말, 해시가 바뀐다는 말, push 여부를 쓰지 않는다.
+초안을 만드는 턴에서 `git rebase`, `git commit --amend`, `git push --force`를 실행하지 않는다. 초안을 어떻게 적용하는지도 안내하지 않는다. rebase나 amend가 필요하다는 말, 해시가 바뀐다는 말, push 여부를 쓰지 않는다.
 
 ## 1. 인자를 판별하고 모드 고르기
 
