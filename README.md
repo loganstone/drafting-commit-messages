@@ -29,7 +29,7 @@ diff에 없는 정보는 따로 있습니다. 왜 바꿨는지, 어떤 방법을
 
 	실행 중인 세션도 새 스킬을 읽어 들이므로 Claude Code를 다시 시작하지 않아도 됩니다. 목록에 보이지 않으면 `/reload-skills`를 실행합니다.
 
-[pstack](https://github.com/cursor/plugins/tree/main/pstack) 플러그인을 함께 설치하기를 권합니다. pstack이 있으면 이 스킬은 초안을 쓸 때 pstack의 `technical-writing` 규칙을 적용합니다. 한 문장에 한 가지 생각만 담고, 군더더기 말과 모호한 지시어를 뺍니다. pstack이 없어도 이 스킬은 동작합니다.
+초안의 문장에는 [pstack](https://github.com/cursor/plugins/tree/main/pstack)의 `technical-writing` 규칙을 적용합니다. 필요한 규칙은 [references/technical-writing.md](references/technical-writing.md)에 들어 있으므로 pstack을 따로 설치하지 않아도 됩니다. 이 규칙의 라이선스는 [MIT](references/LICENSE-pstack)입니다.
 
 ## 업데이트하기
 
