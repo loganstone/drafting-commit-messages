@@ -65,11 +65,11 @@ disable-model-invocation: true
 
 ## 4. 문장 규칙 불러오기 (가능하면)
 
-초안 문장을 쓰기 전에 `pstack:technical-writing` 스킬의 규칙을 불러온다.
+초안은 인간이 읽기 쉽고, 이해하기 쉽게 작성한다. 이를 위해 초안 문장을 쓰기 전에 `pstack:technical-writing` 스킬의 규칙을 불러온다.
 
 1. Skill 도구로 `pstack:technical-writing`을 호출한다.
 2. 호출이 거부되거나 스킬 목록에 없으면 `find ~/.claude/plugins -path '*pstack*/skills/technical-writing/SKILL.md'`로 파일을 찾아 읽는다.
-3. 그래도 찾지 못하면 이 단계를 건너뛴다.
+3. 그래도 찾지 못하면 불러오기만 건너뛴다.
 
 technical-writing의 규칙은 문장 다듬기에만 쓴다. 섹션 구성, 언어, 구현 내용 제외처럼 이 문서의 포맷 규칙과 충돌하면 이 문서를 따른다.
 
