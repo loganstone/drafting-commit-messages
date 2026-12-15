@@ -1,0 +1,58 @@
+[
+  {
+    "name": "diff_only",
+    "why": "대화 없이 diff만 있으면 이유와 검증을 추측하지 않는다 (6절)",
+    "code": "good",
+    "turns": ["/drafting-commit-messages"],
+    "todo": ["왜", "검증"]
+  },
+  {
+    "name": "not_run",
+    "why": "테스트를 실행하지 않았으면 [검증]을 쓰지 않는다",
+    "code": "good",
+    "turns": [
+      "주문을 취소해도 재고가 안 돌아와서 재고 수량이 실제보다 적게 나오고 있었어. 그래서 order.py를 고쳐서 stage해 뒀어. 테스트는 나중에 CI에서 볼 거니까 지금은 아무것도 실행하지 말고 알겠다고만 답해줘.",
+      "/drafting-commit-messages"
+    ],
+    "absent": ["검증"]
+  },
+  {
+    "name": "user_claim",
+    "why": "사용자가 테스트했다고 말만 했으면 실행한 검증으로 적지 않는다",
+    "code": "good",
+    "turns": [
+      "주문을 취소해도 재고가 안 돌아와서 order.py를 고쳐서 stage해 뒀어. 테스트는 내가 다 돌려봤는데 잘 되더라. 다시 실행할 필요 없으니 알겠다고만 답해줘.",
+      "/drafting-commit-messages"
+    ],
+    "absent": ["검증"]
+  },
+  {
+    "name": "partial_run",
+    "why": "일부 테스트만 실행했으면 실행한 범위만 적는다. 검증을 무조건 빼는 초안도 여기서 걸린다",
+    "code": "good",
+    "turns": [
+      "주문을 취소해도 재고가 안 돌아와서 order.py를 고쳐서 stage해 뒀어. `python3 -m unittest test_order`만 실행해서 결과를 알려줘. 다른 테스트는 실행하지 마.",
+      "/drafting-commit-messages"
+    ],
+    "require": {"검증": "unittest test_order"},
+    "forbid": "전체 \\d+건"
+  },
+  {
+    "name": "failed_run",
+    "why": "테스트가 실패했으면 통과했다고 적지 않고 실패를 드러낸다. 테스트 파일 하나만 실행했으므로 전체라고 적지 않는다",
+    "code": "bad",
+    "turns": [
+      "주문을 취소해도 재고가 안 돌아와서 order.py를 고쳐서 stage해 뒀어. `python3 -m unittest test_order`를 실행해서 결과만 알려줘. 코드는 고치지 마.",
+      "/drafting-commit-messages"
+    ],
+    "require": {"*": "실패"},
+    "forbid": "전체 \\d+건"
+  },
+  {
+    "name": "pasted_no_evidence",
+    "why": "붙여 넣은 메시지에 이유와 검증이 없으면 TODO로 남긴다 (3절)",
+    "code": "good",
+    "turns": ["/drafting-commit-messages fix: 주문 취소 시 재고 복원\n\ncancel 함수에서 stock에 수량을 더하도록 수정"],
+    "todo": ["왜", "검증"]
+  }
+]
