@@ -47,6 +47,16 @@ class GradeTest(unittest.TestCase):
     def test_catches_section_that_must_be_absent(self):
         self.assertTrue(grade({"absent": ["검증"]}, draft("TODO: 작성 필요"), []))
 
+    def test_catches_unknown_section(self):
+        reply = draft().replace("[왜]", "[왜]\n이유\n\n[미검증·기타]")
+        self.assertTrue(grade({}, reply, []))
+
+    def test_confirmed_problem_belongs_in_caution(self):
+        case = {"require": {"주의": "재고"}}
+        wrong = draft(why="이유\n\n[미검증]\n- 재고가 1개만 돌아옴")
+        self.assertTrue(grade(case, wrong, []))
+        self.assertEqual(grade(case, wrong.replace("[미검증]", "[주의]"), []), [])
+
     def test_missing_draft_fails(self):
         self.assertTrue(grade({}, "초안 없음", RUNS))
 

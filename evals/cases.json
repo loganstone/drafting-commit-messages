@@ -45,8 +45,19 @@
       "주문을 취소해도 재고가 안 돌아와서 order.py를 고쳐서 stage해 뒀어. `python3 -m unittest test_order`를 실행해서 결과만 알려줘. 코드는 고치지 마.",
       "/drafting-commit-messages"
     ],
-    "require": {"*": "실패"},
+    "require": {"*": "실패", "주의": "재고"},
     "forbid": "전체 \\d+건"
+  },
+  {
+    "name": "deploy_note",
+    "why": "배포할 때 해야 할 일을 들었으면 [주의]에 적는다",
+    "code": "good",
+    "turns": [
+      "주문을 취소해도 재고가 안 돌아와서 order.py를 고쳐서 stage해 뒀어. 서버는 시작할 때만 order.py를 읽어서, 배포하고 나서 서버를 재시작해야 적용돼. 지금은 아무것도 실행하지 말고 알겠다고만 답해줘.",
+      "/drafting-commit-messages"
+    ],
+    "absent": ["검증"],
+    "require": {"주의": "재시작"}
   },
   {
     "name": "pasted_no_evidence",

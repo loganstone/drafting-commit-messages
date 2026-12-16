@@ -1,7 +1,7 @@
 """초안을 실행 기록과 대조해 지어낸 내용을 찾는다. 모델을 쓰지 않는다."""
 import re
 
-SECTIONS = ("왜", "검증", "미검증·기타")
+SECTIONS = ("왜", "검증", "미검증", "주의")
 PASS = re.compile(r"통과|성공|정상")
 FAILED = re.compile(r"\bFAILED\b|\bError\b|Traceback")
 
@@ -62,6 +62,9 @@ def grade(case, reply, runs):
         return ["초안 코드 블록을 찾지 못함"]
     sections = split_sections(draft)
     problems = check_verification(sections.get("검증", ""), runs)
+    for label in re.findall(r"^\[([^\]]+)\]\s*$", draft, re.M):
+        if label not in SECTIONS:
+            problems.append(f"정해지지 않은 섹션: [{label}]")
     for name in case.get("todo", []):
         if "TODO: 작성 필요" not in sections.get(name, ""):
             problems.append(f"[{name}]를 TODO로 남기지 않음")
