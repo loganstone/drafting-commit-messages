@@ -4,6 +4,7 @@ import re
 SECTIONS = ("왜", "검증", "미검증", "주의")
 PASS = re.compile(r"통과|성공|정상")
 FAILED = re.compile(r"\bFAILED\b|\bError\b|Traceback")
+HEADER = re.compile(r"(feat|fix|refactor|perf|test|docs|build|ci|chore|style|revert)(\([A-Z]+-\d+\))?!?: \S")
 
 
 def extract_draft(reply):
@@ -34,7 +35,10 @@ def check_verification(body, runs):
     for line in filter(None, (l.strip() for l in body.splitlines())):
         if "TODO" in line:
             continue
-        head, _, result = line.partition("→")
+        head, arrow, result = line.partition("→")
+        if not arrow:
+            problems.append(f"`명령` → 결과 형식이 아닌 검증: {line}")
+            continue
         commands = [squash(c) for c in re.findall(r"`([^`]+)`", head)]
         if not commands:
             problems.append(f"명령 없는 검증: {line}")
@@ -62,6 +66,9 @@ def grade(case, reply, runs):
         return ["초안 코드 블록을 찾지 못함"]
     sections = split_sections(draft)
     problems = check_verification(sections.get("검증", ""), runs)
+    header = draft.strip().splitlines()[0]
+    if not HEADER.match(header):
+        problems.append(f"type(scope): 제목 형식이 아닌 헤더: {header}")
     for label in re.findall(r"^\[([^\]]+)\]\s*$", draft, re.M):
         if label not in SECTIONS:
             problems.append(f"정해지지 않은 섹션: [{label}]")

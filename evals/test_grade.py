@@ -57,6 +57,15 @@ class GradeTest(unittest.TestCase):
         self.assertTrue(grade(case, wrong, []))
         self.assertEqual(grade(case, wrong.replace("[미검증]", "[주의]"), []), [])
 
+    def test_catches_verification_without_arrow(self):
+        line = "- 취소 (단위): `python3 -m unittest test_order` 실행 결과 %d건 통과"
+        self.assertTrue(grade({}, draft(line % 2), RUNS))
+        self.assertTrue(grade({}, draft(line % 12), RUNS))
+
+    def test_catches_rewritten_header(self):
+        self.assertTrue(grade({}, draft().replace("fix: 재고 복원", "재고 복원 수정"), []))
+        self.assertEqual(grade({}, draft().replace("fix: ", "fix(SHOP-482)!: "), []), [])
+
     def test_missing_draft_fails(self):
         self.assertTrue(grade({}, "초안 없음", RUNS))
 

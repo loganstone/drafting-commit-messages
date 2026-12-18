@@ -29,7 +29,7 @@ diff에 없는 정보는 따로 있습니다. 왜 바꿨는지, 어떤 방법을
 
 	실행 중인 세션도 새 스킬을 읽어 들이므로 Claude Code를 다시 시작하지 않아도 됩니다. 목록에 보이지 않으면 `/reload-skills`를 실행합니다.
 
-초안의 문장에는 [pstack](https://github.com/cursor/plugins/tree/main/pstack)의 `technical-writing` 규칙을 적용합니다. 필요한 규칙은 [references/technical-writing.md](references/technical-writing.md)에 들어 있으므로 pstack을 따로 설치하지 않아도 됩니다. 이 규칙의 라이선스는 [MIT](references/LICENSE-pstack)입니다.
+초안의 문장은 [pstack](https://github.com/cursor/plugins/tree/main/pstack)의 `technical-writing` 규칙에 따라 쓰고, `unslop` 규칙으로 AI가 쓴 티가 나는 표현을 고칩니다. 두 규칙은 [references/technical-writing.md](references/technical-writing.md)와 [references/unslop.md](references/unslop.md)에 들어 있으므로 pstack을 따로 설치하지 않아도 됩니다. 두 규칙의 라이선스는 [MIT](references/LICENSE-pstack)입니다.
 
 ## 업데이트하기
 
